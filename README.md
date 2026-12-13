@@ -145,6 +145,10 @@ O workflow de integração contínua executa a suíte com Python 3.10 e 3.12 a c
 - Os exemplos Java originais são didáticos e devem ser avaliados antes de uso em produção.
 - A habilidade não declara conformidade, segurança ou desempenho sem evidências.
 
+## Créditos e origem
+
+Este repositório é um fork do laboratório [digitalinnovationone/lab-padroes-projeto-java](https://github.com/digitalinnovationone/lab-padroes-projeto-java). As implementações Java originais foram mantidas como base didática; a habilidade, o mecanismo de triagem, os testes, as referências e a documentação operacional foram adicionados neste fork. Os créditos existentes nos arquivos-fonte foram preservados.
+
 ## Autor
 
 **Rafael Ornelas Tozato**  
