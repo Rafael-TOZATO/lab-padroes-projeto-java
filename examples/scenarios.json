@@ -1,0 +1,14 @@
+[
+  {
+    "problem": "Tenho diferentes algoritmos de cálculo de preço e preciso alternar a regra conforme o cliente.",
+    "expected_candidate": "Strategy"
+  },
+  {
+    "problem": "O cliente precisa simplificar o acesso a vários subsistemas e serviços.",
+    "expected_candidate": "Facade"
+  },
+  {
+    "problem": "Uma única instância compartilhada é um requisito explícito do recurso.",
+    "expected_candidate": "Singleton"
+  }
+]
