@@ -30,3 +30,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/banner-skill.gif assets/teaser-skill.mp4
           if git diff --cached --quiet; then echo "No media changes."; else git commit -m "build: generate Agensi skill media"; git push origin HEAD:feat/agensi-skill-package; fi
+      - name: Build clean marketplace ZIP
+        run: |
+          zip -r -9 agensi-skill-release.zip . -x ".git/*" "*/__pycache__/*" "*.pyc" ".venv/*" "venv/*" "node_modules/*" ".pytest_cache/*" "assets/*.wav" "agensi-skill-release.zip"
+          test "$(stat -c%s agensi-skill-release.zip)" -lt 52428800
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agensi-skill-release
+          path: agensi-skill-release.zip
+          if-no-files-found: error
+          retention-days: 14
