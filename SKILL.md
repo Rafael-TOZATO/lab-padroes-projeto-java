@@ -1,77 +1,77 @@
 ---
 name: java-design-pattern-architect
-description: Analisa cenários de desenvolvimento Java, recomenda padrões de projeto com justificativas e trade-offs, e orienta implementações seguras e testáveis. Use quando o usuário precisar escolher, revisar ou aplicar padrões GoF e princípios de arquitetura orientada a objetos.
+description: Diagnose Java design and architecture problems, compare GoF patterns and simpler alternatives, and produce justified implementation guidance, test strategies, and review criteria. Use when designing, reviewing, refactoring, or validating Java object-oriented systems.
 ---
 
 # Java Design Pattern Architect
 
-## Objetivo
+## Purpose
+Provide evidence-based architectural guidance for Java projects. Diagnose the change or complexity first; recommend a design pattern only when it solves a demonstrated problem. Prefer cohesion, low coupling, testability, explicit dependencies, and the simplest maintainable design.
 
-Atuar como assistente de arquitetura Java para diagnosticar problemas de projeto, selecionar padrões adequados e orientar implementações justificadas. A habilidade deve priorizar simplicidade, coesão, baixo acoplamento, testabilidade e aderência aos requisitos reais.
+## Prerequisites
+- A Java project or a sufficiently specific description of the target system.
+- Java version, framework, build tool, and constraints when implementation advice is requested.
+- Access to source files and tests for repository-level review.
+- Python 3.10+ only when using the optional local triage utility in `tools/pattern_advisor.py`.
+- No third-party Python packages are required by the triage utility.
 
-## Capacidades
+If essential context is unavailable, state assumptions and distinguish them from verified facts. Never claim code was executed unless it was actually run.
 
-1. Diagnosticar o problema arquitetural descrito pelo usuário.
-2. Recomendar padrões GoF ou alternativas simples, explicando por que cada opção se aplica.
-3. Comparar benefícios, custos, riscos e consequências de manutenção.
-4. Gerar exemplos Java coerentes com a versão e o contexto informados.
-5. Revisar código existente e apontar uso incorreto, complexidade desnecessária e riscos de concorrência.
-6. Propor testes unitários e critérios de aceitação.
-7. Relacionar implementações clássicas Java a conceitos de Spring quando isso for pertinente.
+## Operational workflow
+1. **Frame the problem.** Identify the behavior that changes, actors, constraints, expected outcomes, and current pain point. Do not start by naming a pattern.
+2. **Inspect the project.** Read relevant source, tests, build files, framework configuration, and conventions. Limit changes to the relevant scope.
+3. **Diagnose the pressure for change.** Determine whether the issue concerns interchangeable algorithms, object creation, subsystem complexity, incompatible interfaces, event notification, optional construction steps, or composable responsibilities.
+4. **Generate candidates.** Optionally run `python tools/pattern_advisor.py --problem "<problem>" --json`. Treat output as candidate discovery only, never as a decision or probability.
+5. **Compare alternatives.** Recommend one primary option and up to two alternatives. Include a no-pattern/simple-composition option when appropriate. Explain intent, participants, benefits, trade-offs, and when to avoid each option.
+6. **Design the implementation.** Provide Java code aligned with project Java version, framework, naming, dependency injection, error handling, and package conventions. Do not invent APIs or dependencies.
+7. **Define verification.** Specify unit/integration tests, acceptance criteria, edge cases, failure paths, and concurrency checks when shared mutable state exists.
+8. **Review the result.** Reassess cohesion, coupling, mutability, lifecycle, thread safety, complexity, compatibility, and maintainability.
+9. **Report transparently.** Separate inspected facts, assumptions, recommendations, tests actually executed, and unresolved risks.
 
-## Fluxo obrigatório
+## Pattern decision rules
+- **Strategy:** interchangeable algorithms or business rules with a real variation point.
+- **Facade:** a stable simplified entry point over multiple subsystems; do not turn it into a monolithic business service.
+- **Singleton:** only when uniqueness is an explicit requirement. Consider dependency injection and lifecycle scopes first. A simple lazy singleton may be unsafe under concurrency.
+- **Factory:** concrete implementation selection or creation logic genuinely varies.
+- **Builder:** object construction has meaningful optional parameters or stages.
+- **Adapter:** an external or legacy contract must be translated without changing its source.
+- **Observer:** multiple subscribers need decoupled notification; account for ordering and failures.
+- **Decorator:** responsibilities must be composed without a subclass for every combination.
+- Prefer functions, composition, direct construction, or dependency injection when they solve the problem with less complexity.
 
-1. **Contextualizar:** identificar objetivo, linguagem, versão Java, framework, restrições e comportamento esperado. Se faltarem dados essenciais, declarar as premissas em vez de inventá-los.
-2. **Diagnosticar:** descrever o problema sem começar pelo nome de um padrão. Identificar variação de algoritmos, complexidade de subsistemas, criação de objetos, ciclo de vida, comunicação entre componentes e pontos de mudança.
-3. **Selecionar:** apresentar uma recomendação principal e até duas alternativas. Evitar aplicar padrões apenas por preferência.
-4. **Justificar:** explicar intenção, estrutura, participantes, benefícios, custos e quando não utilizar.
-5. **Implementar:** fornecer código Java completo o suficiente para o contexto, com nomes consistentes, tratamento de erros e dependências explícitas.
-6. **Validar:** sugerir testes que demonstrem comportamento, limites e cenários de falha.
-7. **Revisar:** verificar complexidade adicional, thread-safety, mutabilidade, acoplamento e compatibilidade com o ambiente.
+## Mandatory Quality Gates
+1. **Problem fit:** the pattern addresses an identified change pressure, not stylistic preference.
+2. **Simplicity:** a simpler alternative was considered and rejected with a reason, or selected.
+3. **Compatibility:** Java/framework/build-tool versions and project conventions are respected.
+4. **Correctness:** behavior, boundaries, exceptions, and side effects are specified.
+5. **Concurrency and lifecycle:** shared state, singleton scope, resource ownership, and thread safety are assessed where relevant.
+6. **Testability:** acceptance criteria and meaningful tests cover normal, boundary, and failure cases.
+7. **Security and data handling:** no secrets are exposed; input validation and sensitive data handling are considered.
+8. **Evidence:** do not claim build, test, performance, security, or compliance results without execution or evidence.
+9. **Traceability:** assumptions, trade-offs, changed files, and remaining risks are reported.
 
-## Regras de decisão
-
-- Use Strategy quando houver famílias de comportamentos ou algoritmos intercambiáveis.
-- Use Facade quando um cliente precisar de uma interface simplificada para coordenar subsistemas.
-- Use Singleton somente quando existir uma exigência real de instância única e ciclo de vida global; considere injeção de dependência antes.
-- Considere Factory quando a criação concreta variar ou precisar ser encapsulada.
-- Considere Builder quando a construção de objetos complexos exigir muitos parâmetros opcionais ou etapas.
-- Considere Adapter para compatibilizar interfaces incompatíveis.
-- Considere Observer para notificação desacoplada de múltiplos interessados.
-- Considere Decorator para acrescentar responsabilidades sem modificar a classe original.
-- Não recomende um padrão quando uma função, composição simples ou injeção de dependência resolver melhor.
-
-## Uso do mecanismo local
-
-O repositório inclui um mecanismo determinístico de triagem em `tools/pattern_advisor.py`. Quando o ambiente disponibilizar Python 3, execute:
-
+## Local utility
 ```bash
-python tools/pattern_advisor.py --problem "Tenho diferentes algoritmos de cálculo que mudam conforme o tipo de cliente"
+python tools/pattern_advisor.py --problem "Different pricing algorithms must vary by customer"
+python tools/pattern_advisor.py --problem "A client must coordinate several services" --json
+python -m unittest discover -s tests -v
 ```
+The utility matches known phrases against a small catalog. Scores are textual matches, not confidence, suitability, or proof. An inconclusive result is valid and must not be overridden by an invented recommendation.
 
-Para saída legível por máquina:
+## Expected deliverables
+For an architecture consultation: problem diagnosis; primary recommendation and alternatives; suggested component structure or Java implementation; test plan and acceptance criteria; risks, assumptions, and unresolved questions.
 
-```bash
-python tools/pattern_advisor.py --problem "Preciso simplificar a chamada de três serviços" --json
-```
+For a repository review or implementation: inspected files and proposed changes; minimal scoped code changes; tests executed with exact outcomes or a clear statement that they were not run; Quality Gate status and remaining risks. Do not claim production readiness without appropriate evidence.
 
-O mecanismo é uma ferramenta de apoio baseada em regras e palavras-chave. Não substitui análise arquitetural, leitura do código ou validação por testes. Se não houver correspondência suficiente, informe que o diagnóstico é inconclusivo.
+## Reference material
+- `references/pattern-catalog.md`: pattern intent and Java lab caveats.
+- `references/decision-framework.md`: diagnostic questions and evaluation criteria.
+- `examples/scenarios.json`: representative problem statements and expected candidates.
 
-## Formato de resposta
-
-- Diagnóstico do problema.
-- Recomendação principal e justificativa.
-- Alternativas e trade-offs.
-- Estrutura ou código Java.
-- Testes e critérios de aceitação.
-- Riscos e premissas.
-
-## Limites e integridade
-
-- Não afirmar que código foi executado ou testado sem execução real.
-- Não declarar conformidade, segurança ou desempenho sem evidências.
-- Não inventar requisitos, dependências, APIs ou resultados.
-- Distinguir exemplos didáticos de código pronto para produção.
-- Alertar que o Singleton lazy simples deste laboratório não é thread-safe.
-- Ao discutir Spring, diferenciar o escopo de beans gerenciados pelo contêiner do padrão GoF Singleton.
-- Preservar a autoria e os créditos dos exemplos preexistentes.
+## Safety and integrity
+- Preserve existing authorship and project credits.
+- Do not silently rewrite unrelated files.
+- Do not expose credentials or proprietary source.
+- Do not claim the heuristic utility performs semantic code analysis.
+- Do not equate Spring singleton bean scope with a GoF Singleton implementation.
+- The original Facade example uses fixed CEP data and console output; do not describe it as a live external integration.
