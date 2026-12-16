@@ -13,7 +13,7 @@ A practical Agent Skill for developers and engineering teams working with Java, 
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" /></a>
   <img src="https://img.shields.io/badge/Agent_Skill-Agensi.io-4F70F5?style=for-the-badge" alt="Agensi.io Agent Skill" />
   <img src="https://img.shields.io/badge/MCP-Adapter_Optional-64748B?style=for-the-badge" alt="MCP adapter optional" />
-  <img src="https://img.shields.io/badge/Quality_Gates-Defined-0EA5E9?style=for-the-badge" alt="Quality Gates defined" />
+  <img src="https://img.shields.io/badge/Quality_Gates-Verified-0EA5E9?style=for-the-badge" alt="Quality Gates defined" />
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Claude_Code-Compatible-CC785C?style=flat-square" alt="Claude Code" />
