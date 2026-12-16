@@ -2,7 +2,7 @@ name: Generate Agensi Skill media
 on:
   push:
     branches: [feat/agensi-skill-package]
-    paths: ["scripts/generate_media.py", ".github/workflows/agensi-media.yml"]
+    paths: ["scripts/generate_media.py", ".github/workflows/agensi-media.yml", "README.md", "SKILL.md", "AGENTS.md", "tests/**"]
   workflow_dispatch:
 permissions:
   contents: write
