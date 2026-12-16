@@ -20,7 +20,7 @@ jobs:
       - name: Install media dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core zip
           python -m pip install pillow
       - name: Generate banner and teaser
         run: python scripts/generate_media.py
@@ -38,8 +38,10 @@ jobs:
           fi
       - name: Build clean marketplace ZIP
         run: |
-          zip -r -9 agensi-skill-release.zip . -x ".git/*" "*/__pycache__/*" "*.pyc" ".venv/*" "venv/*" "node_modules/*" ".pytest_cache/*" "assets/*.wav" "agensi-skill-release.zip"
+          rm -f agensi-skill-release.zip
+          zip -r -9 agensi-skill-release.zip SKILL.md AGENTS.md README.md requirements.txt .gitignore .github examples references src subsistema1 subsistema2 tests tools scripts assets
           test "$(stat -c%s agensi-skill-release.zip)" -lt 52428800
+          unzip -l agensi-skill-release.zip
       - uses: actions/upload-artifact@v4
         with:
           name: agensi-skill-release
