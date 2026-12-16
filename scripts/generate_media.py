@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate lightweight animated banner and 10-second MP4 teaser."""
 from __future__ import annotations
-import math, os, subprocess, wave
+import math, os, shutil, subprocess, wave
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ASSETS=os.path.join(ROOT,"assets")
@@ -51,5 +51,8 @@ def main():
   out.writeframes(buf)
  mp4=os.path.join(ASSETS,"teaser-skill.mp4")
  cmd=["ffmpeg","-y","-stream_loop","-1","-i",gif,"-i",wav,"-filter_complex","[0:v]scale=1280:426:flags=lanczos,setsar=1,split=2[v1][v2];[v2]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,gblur=sigma=28,eq=brightness=-0.25[bg];[bg][v1]overlay=0:147,format=yuv420p[v]","-map","[v]","-map","1:a","-t","10","-c:v","libx264","-preset","medium","-crf","25","-c:a","aac","-b:a","128k","-movflags","+faststart",mp4]
+ if not shutil.which("ffmpeg"):
+  import imageio_ffmpeg
+  cmd[0]=imageio_ffmpeg.get_ffmpeg_exe()
  subprocess.run(cmd,check=True); os.remove(wav)
 if __name__=="__main__": main()
