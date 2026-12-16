@@ -1,0 +1,47 @@
+name: Generate Agensi Skill media
+on:
+  push:
+    branches: [feat/agensi-skill-package]
+    paths: ["scripts/generate_media.py", ".github/workflows/agensi-media.yml", "README.md", "SKILL.md", "AGENTS.md", "tests/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/agensi-skill-package
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python media dependencies
+        run: python -m pip install pillow imageio-ffmpeg
+      - name: Generate banner and teaser
+        run: python scripts/generate_media.py
+      - name: Commit generated media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/banner-skill.gif assets/teaser-skill.mp4
+          if git diff --cached --quiet; then
+            echo "No media changes."
+          else
+            git commit -m "build: generate Agensi skill media"
+            git pull --rebase origin feat/agensi-skill-package
+            git push origin HEAD:feat/agensi-skill-package
+          fi
+      - name: Build clean marketplace ZIP
+        run: |
+          rm -f agensi-skill-release.zip
+          zip -r -9 agensi-skill-release.zip SKILL.md AGENTS.md README.md requirements.txt .gitignore .github examples references src subsistema1 subsistema2 tests tools scripts assets
+          test "$(stat -c%s agensi-skill-release.zip)" -lt 52428800
+          unzip -l agensi-skill-release.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agensi-skill-release
+          path: agensi-skill-release.zip
+          if-no-files-found: error
+          retention-days: 14
